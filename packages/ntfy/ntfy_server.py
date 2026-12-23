@@ -22,9 +22,8 @@ def _open(req):
 
 
 def _conf():
-    s = plugin.settings
-    return {'url': str(s.get('ntfy_url') or '').rstrip('/'), 'public': str(s.get('public_url') or s.get('ntfy_url') or '').rstrip('/'),
-            'token': str(s.get('token') or '')}
+    url = str(plugin.setting('ntfy_url') or '').rstrip('/')
+    return {'url': url, 'public': str(plugin.setting('public_url') or url).rstrip('/'), 'token': str(plugin.setting('token') or '')}
 
 
 def _headers(token):
