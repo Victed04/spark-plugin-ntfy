@@ -6,24 +6,45 @@
   "description": "Alarm and quiet pushes to phones through a self-hosted ntfy server, one private topic per person, with a delivery check for the daily channel test.",
   "category": "notifications",
   "group": "Notifications",
-  "modes": ["per_user"],
-  "access": ["Your name, to give you a private ntfy topic.", "The messages SPARK sends to your phone."],
+  "modes": [
+    "per_user"
+  ],
+  "access": [
+    "Your name, to give you a private ntfy topic.",
+    "The messages SPARK sends to your phone."
+  ],
   "connects_to": [],
   "changes": "1.0.0: first release; moved out of SPARK core.",
   "routes": {
     "serve": "python ntfy_server.py",
     "health": "/health",
-    "python": ["flask>=2"],
+    "python": [
+      "flask>=2"
+    ],
     "when_stopped": "Pushes to phones wait; alarms go through the fallback channel while the daily test fails."
   },
-  "plugin": {
-    "notify_channels": [
-      {"id": "ntfy", "label": "Phone (ntfy)", "alarm": true}
-    ]
-  },
+  "notify_channels": [
+    {
+      "id": "ntfy",
+      "label": "Phone (ntfy)",
+      "alarm": true
+    }
+  ],
   "settings": [
-    {"id": "ntfy_url", "label": "ntfy server URL (internal)", "type": "string"},
-    {"id": "public_url", "label": "ntfy URL the phone subscribes to", "type": "string"},
-    {"id": "token", "label": "ntfy access token", "type": "secret"}
+    {
+      "id": "ntfy_url",
+      "label": "ntfy server URL (internal)",
+      "type": "string"
+    },
+    {
+      "id": "public_url",
+      "label": "ntfy URL the phone subscribes to",
+      "type": "string"
+    },
+    {
+      "id": "token",
+      "label": "ntfy access token",
+      "type": "secret"
+    }
   ]
 }
